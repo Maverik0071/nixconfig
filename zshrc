@@ -10,7 +10,7 @@ export ZSH="$HOME/.oh-my-zsh"
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 
 #ZSH_THEME="jonathan"
-#ZSH_THEME="agnoster"
+ZSH_THEME="agnoster"
 #ZSH_THEME="lambda"
 #ZSH_THEME="fino-time"
 #ZSH_THEME="fox"
@@ -20,7 +20,7 @@ export ZSH="$HOME/.oh-my-zsh"
 #ZSH_THEME="kardan"
 #ZSH_THEME="eastwood"
 #ZSH_THEME="linuxonly"
-ZSH_THEME="nanotech"
+#ZSH_THEME="nanotech"
 
 
 # Set list of themes to pick from when loading at random
@@ -123,7 +123,7 @@ source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
 #ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#ff00ff,bg=black,bold,underline"
 
 #pfetch
-#fastfetch
+fastfetch
 # neofetch
 #nitch
 
@@ -139,23 +139,31 @@ alias l='ls -l'
 alias la='ls -a'
 alias lla='ls -la'
 alias lt='ls --tree'
-alias sudo vim='lvim'
-alias vim='lvim'
-alias nix-config='sudo lvim /etc/nixos/configuration.nix'
-alias nix-flake='sudo lvim /etc/nixos/flake.nix'
+alias sudo vim='nvim'
+alias vim='nvim'
+alias nix-config='sudo nvim /etc/nixos/configuration.nix'
+alias nix-flake='sudo nvim /etc/nixos/flake.nix'
 alias rog='rog-control-center'
+alias bashnix='sudo nvim /etc/nixos/nixosModules/host/bash.nix'
+alias bootnix='sudo nvim /etc/nixos/nixosModules/host/boot.nix'
+alias systnix='sudo nvim /etc/nixos/nixosModules/host/system.nix'
+alias virtnix='sudo nvim /etc/nixos/nixosModules/host/virtualization.nix'
+alias scard.nix='sudo nvim /etc/nixos/nixosModules/host/smartcard.nix'
+alias themesnix='sudo nvim /etc/nixos/nixosModules/host/themes.nix'
+alias systemconf='sudo nvim /etc/nixos/nixosModules/host/system.nix'
+
 alias nix-update='nh os switch'
 alias update-nix='sudo nixos-rebuild switch'
 alias nix-flake-update='cd /etc/nixos/ && sudo nix flake update'
 alias nixos-full-upgrade='cd /etc/nixos/ && sudo nix-channel --update && sudo nix flake update && nix-update'
-alias search='nix-search'
-alias zshrc='sudo lvim .zshrc'
-alias bashrc='sudo lvim .bashrc'
+alias search='nix search nixpkgs'
+alias zshrc='sudo nvim .zshrc'
+alias bashrc='sudo nvim .bashrc'
 alias shell='sudo nix-shell -p'
 alias flatpak-s='flatpak search'
 alias flatpak-in='flatpak install'
 alias flatpak-unin='flatpak uninstall'
-alias i3config='sudo lvim .config/i3/config'
+alias swaycfg='sudo nvim .config/sway/config'
 alias hyprland-config='sudo vim .config/hypr/hyprland.conf'
 alias reboot='systemctl reboot'
 alias poweroff='systemctl poweroff'
