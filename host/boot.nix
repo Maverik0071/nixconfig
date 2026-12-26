@@ -33,26 +33,33 @@
   #boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
 
   # boot kernel modules
-  #boot.extraModulePackages = with config.boot.kernelPackages; 
-  #   [ pkgs.linuxKernel.packages.linux_xanmod_latest.tp_smapi ];
+  boot.extraModulePackages = with config.boot.kernelPackages; 
+  [ pkgs.linuxKernel.packages.linux_xanmod_latest.tp_smapi ];
   
   # boot kernel extra modified configurations
-  #boot.extraModprobeConfig =''
-  #options thinkpad_acpi=fancontrol=1 
-  #options usbcore
-  #'';
+  boot.extraModprobeConfig =''
+  options thinkpad_acpi=fancontrol=1 
+  options usbcore
+  '';
     
   #boot kernel parameters
   boot.kernelParams = [
    "quiet"
    "splash"
-   "amd_pstate=guided"
+   #"amd_pstate=guided"
    "uinput"
     ];
-  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
   
   # system packages
   hardware.uinput.enable = true;
+
+  services.thinkfan.fans = [
+    {
+      query = "/proc/acpi/ibm/fan";
+      type = "tpacpi";
+    }
+  ];
 
 }
 
